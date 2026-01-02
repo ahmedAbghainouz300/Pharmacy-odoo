@@ -1,0 +1,112 @@
+@startuml
+title  (Class Diagram for pharmacy)
+
+' Clients et Fournisseurs
+class Client {
+  +id
+  +nom
+  +téléphone
+  +email
+}
+
+class Fournisseur {
+  +id
+  +nom
+  +téléphone
+}
+
+' Produits (utilisé par Ventes, Achats et Stocks)
+class Produit {
+  +id
+  +nom
+  +prix_vente
+  +prix_achat
+  +quantité_stock
+  +date_expiration (champ personnalisé)
+}
+
+' Ventes (Étu 1)
+class CommandeVente {
+  +id
+  +num_commande
+  +date
+  +client
+  +total
+  +état (brouillon, confirmé, facturé)
+}
+
+class LigneCommandeVente {
+  +produit
+  +quantité
+  +prix_unitaire
+}
+
+' Achats (partagé avec Stocks - Étu 2)
+class CommandeAchat {
+  +id
+  +num_commande
+  +date
+  +fournisseur
+  +total
+  +état
+}
+
+class LigneCommandeAchat {
+  +produit
+  +quantité
+  +prix_unitaire
+}
+
+' Stocks (partagé - Étu 2)
+class Stock {
+  +produit
+  +quantité_actuelle
+  +quantité_réservée
+}
+
+' Comptabilité (Étu 3)
+class Facture {
+  +id
+  +num_facture
+  +date
+  +client ou fournisseur
+  +montant_total
+  +état (brouillon, validée, payée)
+}
+
+' Ressources Humaines (Étu 4) - Avec ajouts
+class Employé {
+  +id
+  +nom
+  +poste (pharmacien, assistant...)
+  +salaire
+  +date_embauche
+  +certification (champ ajouté pour pharmacie)
+  +calculer_paie() (méthode ajoutée)
+}
+
+class Contrat {
+  +id
+  +type (CDI, CDD...)
+  +date_debut
+  +date_fin
+  +salaire_mensuel
+}
+' Relations principales
+Client "1" -- "0..*" CommandeVente
+Fournisseur "1" -- "0..*" CommandeAchat
+
+Produit "1" -- "0..*" LigneCommandeVente
+Produit "1" -- "0..*" LigneCommandeAchat
+Produit "1" -- "1" Stock : possède
+
+CommandeVente "1" --> "0..*" LigneCommandeVente : contient
+CommandeAchat "1" --> "0..*" LigneCommandeAchat : contient
+
+CommandeVente "1" --> "1" Facture : génère
+CommandeAchat "1" --> "1" Facture : génère
+
+Employé "1" -- "0..*" Contrat : a
+
+
+@enduml

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="seq_commande_achat" model="ir.sequence">
+        <field name="name">Séquence Commandes d'Achat - Pharmacie</field>
+        <field name="code">pharma_stock.commande_achat</field>
+        <field name="prefix">ACH/</field>
+        <field name="padding">5</field>
+        <field name="number_next">1</field>
+        <field name="number_increment">1</field>
+    </record>
+</odoo>

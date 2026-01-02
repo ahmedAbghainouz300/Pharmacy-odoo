@@ -1,0 +1,34 @@
+<odoo>
+    <menuitem id="menu_pharmacy_root"
+              name="Pharmacie"
+              web_icon="pharmacy_achats_stock,static/description/icon.png"/>
+
+    <menuitem id="menu_achats_stock"
+              name="Achats &amp; Stocks"
+              parent="menu_pharmacy_root"
+              sequence="10"/>
+
+    <menuitem id="menu_fournisseurs"
+              name="Fournisseurs"
+              parent="menu_achats_stock"
+              action="action_fournisseur"
+              sequence="10"/>
+
+    <menuitem id="menu_produits"
+              name="Produits"
+              parent="menu_achats_stock"
+              action="action_produit"
+              sequence="20"/>
+
+    <menuitem id="menu_commandes_achat"
+              name="Commandes d'achat"
+              parent="menu_achats_stock"
+              action="action_commande_achat"
+              sequence="30"/>
+
+    <menuitem id="menu_stock"
+              name="État des stocks"
+              parent="menu_achats_stock"
+              action="action_stock"
+              sequence="40"/>
+</odoo>

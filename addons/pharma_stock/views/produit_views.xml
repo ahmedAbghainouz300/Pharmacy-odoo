@@ -1,0 +1,42 @@
+<odoo>
+    <!-- Tree View -->
+    <record id="view_produit_tree" model="ir.ui.view">
+        <field name="name">pharma_stock.produit.tree</field>
+        <field name="model">pharma_stock.produit</field>
+        <field name="arch" type="xml">
+            <tree string="Produits">
+                <field name="name"/>
+                <field name="prix_vente"/>
+                <field name="prix_achat"/>
+                <field name="quantite_stock"/>
+                <field name="date_expiration"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Form View -->
+    <record id="view_produit_form" model="ir.ui.view">
+        <field name="name">pharma_stock.produit.form</field>
+        <field name="model">pharma_stock.produit</field>
+        <field name="arch" type="xml">
+            <form string="Produit">
+                <sheet>
+                    <group>
+                        <field name="name" placeholder="Ex: Paracétamol 500mg"/>
+                        <field name="prix_vente"/>
+                        <field name="prix_achat"/>
+                        <field name="date_expiration"/>
+                        <field name="quantite_stock" readonly="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_produit" model="ir.actions.act_window">
+        <field name="name">Produits</field>
+        <field name="res_model">pharma_stock.produit</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+</odoo>

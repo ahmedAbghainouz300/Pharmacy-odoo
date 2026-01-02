@@ -1,0 +1,6 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_fournisseur,access.fournisseur,model_pharma_stock_fournisseur,base.group_user,1,1,1,1
+access_produit,access.produit,model_pharma_stock_produit,base.group_user,1,1,1,1
+access_stock,access.stock,model_pharma_stock_stock,base.group_user,1,1,1,0
+access_commande_achat,access.commande.achat,model_pharma_stock_commande_achat,base.group_user,1,1,1,1
+access_ligne_achat,access.ligne.achat,model_pharma_stock_ligne_achat,base.group_user,1,1,1,1

@@ -1,0 +1,21 @@
+{
+    'name': 'Pharmacy Stock & Purchases',
+    'version': '1.0',
+    'summary': 'Manage pharmacy purchases and inventory stock',
+    'author': 'Your Company',
+    'website': 'https://www.yourcompany.com',
+    'license': 'LGPL-3',
+    'category': 'Inventory',
+    'depends': ['base'],
+    'data': [
+        'security/ir.model.access.csv',
+        'data/sequence.xml',
+        'views/fournisseur_views.xml',
+        'views/produit_views.xml',
+        'views/stock_views.xml',
+        'views/commande_achat_views.xml',
+        'views/menu.xml',
+    ],
+    'installable': True,
+    'application': True,
+}

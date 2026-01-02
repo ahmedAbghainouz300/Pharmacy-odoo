@@ -1,0 +1,28 @@
+services:
+  db_pharmacy:
+    container_name: db_pharmacy
+    image: postgres:15
+    environment:
+      POSTGRES_DB: postgres
+      POSTGRES_USER: odoo
+      POSTGRES_PASSWORD: odoo
+    volumes:
+      - ./db-data:/var/lib/postgresql/data
+  odoo:
+    container_name: odoo_pharmacy
+    image: odoo:17
+    depends_on:
+      - db_pharmacy
+    ports:
+      - "8069:8069"
+    environment:
+      HOST: db_pharmacy
+      USER: odoo
+      PASSWORD: odoo
+    volumes:
+      - ./odoo-data:/var/lib/odoo
+      - ./addons:/mnt/extra-addons
+      - ./config:/etc/odoo
+volumes:
+  db-data:
+  odoo-data:

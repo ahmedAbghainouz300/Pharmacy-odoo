@@ -1,0 +1,38 @@
+<odoo>
+    <!-- Tree View -->
+    <record id="view_stock_tree" model="ir.ui.view">
+        <field name="name">pharma_stock.stock.tree</field>
+        <field name="model">pharma_stock.stock</field>
+        <field name="arch" type="xml">
+            <tree string="Stocks">
+                <field name="produit_id"/>
+                <field name="quantite_actuelle"/>
+                <field name="quantite_reserve"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Form View (read-only recommended) -->
+    <record id="view_stock_form" model="ir.ui.view">
+        <field name="name">pharma_stock.stock.form</field>
+        <field name="model">pharma_stock.stock</field>
+        <field name="arch" type="xml">
+            <form string="Stock">
+                <sheet>
+                    <group>
+                        <field name="produit_id" readonly="1"/>
+                        <field name="quantite_actuelle" readonly="1"/>
+                        <field name="quantite_reserve" readonly="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_stock" model="ir.actions.act_window">
+        <field name="name">Stocks</field>
+        <field name="res_model">pharma_stock.stock</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+</odoo>
