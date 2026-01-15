@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Payment Form View -->
+        <record id="payment_form_view" model="ir.ui.view">
+            <field name="name">pharma_comptabilite.payment.form</field>
+            <field name="model">pharma_comptabilite.payment</field>
+            <field name="arch" type="xml">
+                <form string="Payment">
+                    <header>
+                        <button name="action_confirm" type="object" string="Confirm Payment" class="oe_highlight" states="draft"/>
+                        <button name="action_cancel" type="object" string="Cancel" states="draft"/>
+                        <field name="state" widget="statusbar"/>
+                    </header>
+                    <sheet>
+                        <h2>Payment Information</h2>
+                        <group>
+                            <group>
+                                <field name="reference"/>
+                                <field name="date"/>
+                                <field name="payment_type"/>
+                            </group>
+                            <group>
+                                <field name="payment_method"/>
+                                <field name="amount"/>
+                                <field name="receipt_number" attrs="{'invisible': [('payment_method', '!=', 'check')]}"/>
+                            </group>
+                        </group>
+                        
+                        <group string="Related Documents">
+                            <group>
+                                <field name="facture_id" attrs="{'invisible': [('payment_type', '!=', 'customer')]}"/>
+                                <field name="invoice_supplier_id" attrs="{'invisible': [('payment_type', '!=', 'supplier')]}"/>
+                            </group>
+                            <group>
+                                <field name="partner_id"/>
+                            </group>
+                        </group>
+
+                        <group string="Notes">
+                            <field name="notes" nolabel="1"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- Payment List View -->
+        <record id="payment_list_view" model="ir.ui.view">
+            <field name="name">pharma_comptabilite.payment.tree</field>
+            <field name="model">pharma_comptabilite.payment</field>
+            <field name="arch" type="xml">
+                <tree string="Payments">
+                    <field name="reference"/>
+                    <field name="date"/>
+                    <field name="payment_type"/>
+                    <field name="amount"/>
+                    <field name="payment_method"/>
+                    <field name="state"/>
+                </tree>
+            </field>
+        </record>
+
+        <!-- Payment Search View -->
+        <record id="payment_search_view" model="ir.ui.view">
+            <field name="name">pharma_comptabilite.payment.search</field>
+            <field name="model">pharma_comptabilite.payment</field>
+            <field name="arch" type="xml">
+                <search string="Payments">
+                    <field name="reference"/>
+                    <field name="partner_id"/>
+                    <field name="payment_method"/>
+                    <filter name="customer" string="Customer Payments" domain="[('payment_type', '=', 'customer')]"/>
+                    <filter name="supplier" string="Supplier Payments" domain="[('payment_type', '=', 'supplier')]"/>
+                    <filter name="confirmed" string="Confirmed" domain="[('state', '=', 'confirmed')]"/>
+                </search>
+            </field>
+        </record>
+
+        <!-- Payment Action -->
+        <record id="action_payment" model="ir.actions.act_window">
+            <field name="name">Payments</field>
+            <field name="res_model">pharma_comptabilite.payment</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+    </data>
+</odoo>

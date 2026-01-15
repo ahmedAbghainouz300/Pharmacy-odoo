@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Leave Request Form View -->
+        <record id="leave_request_form_view" model="ir.ui.view">
+            <field name="name">pharma_rh.leave_request.form</field>
+            <field name="model">pharma_rh.leave_request</field>
+            <field name="arch" type="xml">
+                <form string="Leave Request">
+                    <header>
+                        <button name="action_submit" type="object" string="Submit" class="oe_highlight" states="draft"/>
+                        <button name="action_approve" type="object" string="Approve" states="submitted"/>
+                        <button name="action_reject" type="object" string="Reject" states="submitted"/>
+                        <button name="action_cancel" type="object" string="Cancel" states="draft,submitted"/>
+                        <field name="state" widget="statusbar"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_title">
+                            <h1><field name="reference"/></h1>
+                        </div>
+                        
+                        <group>
+                            <group>
+                                <field name="employee_id"/>
+                                <field name="contract_id"/>
+                                <field name="leave_type_id"/>
+                            </group>
+                            <group>
+                                <field name="start_date"/>
+                                <field name="end_date"/>
+                                <field name="number_of_days"/>
+                                <field name="is_half_day"/>
+                            </group>
+                        </group>
+
+                        <group string="Leave Information">
+                            <field name="reason" nolabel="1" placeholder="Reason for leave request..."/>
+                        </group>
+
+                        <group string="Approval Information" states="approved,rejected">
+                            <group>
+                                <field name="approver_id"/>
+                                <field name="approval_date"/>
+                            </group>
+                            <group>
+                                <field name="rejection_reason" states="rejected" nolabel="1"/>
+                            </group>
+                        </group>
+
+                        <group string="Supporting Documents">
+                            <field name="attachment_ids">
+                                <tree>
+                                    <field name="name"/>
+                                    <field name="create_date"/>
+                                </tree>
+                            </field>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- Leave Request List View -->
+        <record id="leave_request_list_view" model="ir.ui.view">
+            <field name="name">pharma_rh.leave_request.tree</field>
+            <field name="model">pharma_rh.leave_request</field>
+            <field name="arch" type="xml">
+                <tree string="Leave Requests">
+                    <field name="reference"/>
+                    <field name="employee_id"/>
+                    <field name="leave_type_id"/>
+                    <field name="start_date"/>
+                    <field name="end_date"/>
+                    <field name="number_of_days"/>
+                    <field name="state"/>
+                </tree>
+            </field>
+        </record>
+
+        <!-- Leave Request Search View -->
+        <record id="leave_request_search_view" model="ir.ui.view">
+            <field name="name">pharma_rh.leave_request.search</field>
+            <field name="model">pharma_rh.leave_request</field>
+            <field name="arch" type="xml">
+                <search string="Leave Requests">
+                    <field name="reference"/>
+                    <field name="employee_id"/>
+                    <field name="leave_type_id"/>
+                    <filter name="draft" string="Draft" domain="[('state', '=', 'draft')]"/>
+                    <filter name="submitted" string="Submitted" domain="[('state', '=', 'submitted')]"/>
+                    <filter name="approved" string="Approved" domain="[('state', '=', 'approved')]"/>
+                    <filter name="rejected" string="Rejected" domain="[('state', '=', 'rejected')]"/>
+                </search>
+            </field>
+        </record>
+
+        <!-- Leave Request Action -->
+        <record id="action_leave_request" model="ir.actions.act_window">
+            <field name="name">Leave Requests</field>
+            <field name="res_model">pharma_rh.leave_request</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+        <!-- Leave Type Form View -->
+        <record id="leave_type_form_view" model="ir.ui.view">
+            <field name="name">pharma_rh.leave_type.form</field>
+            <field name="model">pharma_rh.leave_type</field>
+            <field name="arch" type="xml">
+                <form string="Leave Type">
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="name"/>
+                                <field name="code"/>
+                                <field name="color"/>
+                            </group>
+                            <group>
+                                <field name="is_paid"/>
+                                <field name="requires_approval"/>
+                            </group>
+                        </group>
+                        <field name="description" nolabel="1" placeholder="Description of leave type..."/>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- Leave Type List View -->
+        <record id="leave_type_list_view" model="ir.ui.view">
+            <field name="name">pharma_rh.leave_type.tree</field>
+            <field name="model">pharma_rh.leave_type</field>
+            <field name="arch" type="xml">
+                <tree string="Leave Types">
+                    <field name="name"/>
+                    <field name="code"/>
+                    <field name="is_paid"/>
+                    <field name="requires_approval"/>
+                </tree>
+            </field>
+        </record>
+
+        <!-- Leave Type Action -->
+        <record id="action_leave_type" model="ir.actions.act_window">
+            <field name="name">Leave Types</field>
+            <field name="res_model">pharma_rh.leave_type</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+    </data>
+</odoo>

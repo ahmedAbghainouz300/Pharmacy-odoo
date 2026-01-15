@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_pharma_vente_facture_tree" model="ir.ui.view">
+        <field name="name">pharma_vente.facture.tree</field>
+        <field name="model">pharma_vente.facture</field>
+        <field name="arch" type="xml">
+            <tree string="Factures de vente">
+                <field name="num_facture"/>
+                <field name="date"/>
+                <field name="client_id"/>
+                <field name="amount_total" widget="monetary"/>
+                <field name="state" widget="badge"
+                       decoration-info="state == 'brouillon'"
+                       decoration-warning="state == 'valide'"
+                       decoration-success="state == 'paye'"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_pharma_vente_facture_form" model="ir.ui.view">
+        <field name="name">pharma_vente.facture.form</field>
+        <field name="model">pharma_vente.facture</field>
+        <field name="arch" type="xml">
+            <form string="Facture de vente">
+                <header>
+                    <button name="action_valider" type="object" string="Valider"
+                            class="btn-primary" invisible="state != 'brouillon'"/>
+                    <button name="action_payer" type="object" string="Marquer payée"
+                            class="btn-success" invisible="state != 'valide'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="brouillon,valide,paye"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="num_facture" readonly="1"/></h1>
+                    </div>
+                    <group>
+                        <field name="date"/>
+                        <field name="client_id"/>
+                        <field name="commande_id" readonly="1"/>
+                        <field name="amount_total" widget="monetary" readonly="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_pharma_vente_facture_search" model="ir.ui.view">
+        <field name="name">pharma_vente.facture.search</field>
+        <field name="model">pharma_vente.facture</field>
+        <field name="arch" type="xml">
+            <search string="Rechercher Factures">
+                <field name="num_facture"/>
+                <field name="client_id"/>
+                <filter name="state_brouillon" string="Brouillon" domain="[('state', '=', 'brouillon')]"/>
+                <filter name="state_valide" string="Validée" domain="[('state', '=', 'valide')]"/>
+                <filter name="state_paye" string="Payée" domain="[('state', '=', 'paye')]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_pharma_vente_factures" model="ir.actions.act_window">
+        <field name="name">Factures de vente</field>
+        <field name="res_model">pharma_vente.facture</field>
+        <field name="view_mode">tree,form</field>
+        <field name="search_view_id" ref="view_pharma_vente_facture_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Créer une nouvelle facture de vente</p>
+        </field>
+    </record>
+</odoo>

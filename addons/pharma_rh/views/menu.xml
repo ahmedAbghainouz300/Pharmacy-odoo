@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Main HR Menu -->
+        <menuitem id="menu_hr" name="Human Resources" sequence="50"/>
+
+        <!-- Employees Menu -->
+        <menuitem id="menu_employees" name="Employees" parent="menu_hr" sequence="10" action="action_employee"/>
+
+        <!-- Contracts Menu -->
+        <menuitem id="menu_contracts" name="Contracts" parent="menu_hr" sequence="20" action="action_contract"/>
+
+        <!-- Leave Management Menu -->
+        <menuitem id="menu_leave_management" name="Leave Management" parent="menu_hr" sequence="30"/>
+        <menuitem id="menu_leave_requests" name="Leave Requests" parent="menu_leave_management" action="action_leave_request"/>
+        <menuitem id="menu_leave_types" name="Leave Types" parent="menu_leave_management" action="action_leave_type"/>
+
+        <!-- Payroll Menu -->
+        <menuitem id="menu_payroll" name="Payroll" parent="menu_hr" sequence="40" action="action_payroll"/>
+
+        <!-- Scheduling Menu -->
+        <menuitem id="menu_scheduling" name="Scheduling" parent="menu_hr" sequence="50"/>
+        <menuitem id="menu_schedules" name="Work Schedules" parent="menu_scheduling" action="action_schedule"/>
+        <menuitem id="menu_shift_assignments" name="Shift Assignments" parent="menu_scheduling" action="action_shift_assignment"/>
+        <menuitem id="menu_attendance" name="Attendance" parent="menu_scheduling" action="action_attendance"/>
+
+        <!-- Configuration Menu -->
+        <menuitem id="menu_hr_config" name="Configuration" parent="menu_hr" sequence="100"/>
+        <menuitem id="menu_job_positions" name="Job Positions" parent="menu_hr_config"/>
+    </data>
+</odoo>

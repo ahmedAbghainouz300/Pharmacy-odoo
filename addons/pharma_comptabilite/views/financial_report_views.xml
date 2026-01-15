@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Financial Report Form View -->
+        <record id="financial_report_form_view" model="ir.ui.view">
+            <field name="name">pharma_comptabilite.financial_report.form</field>
+            <field name="model">pharma_comptabilite.financial_report</field>
+            <field name="arch" type="xml">
+                <form string="Financial Report">
+                    <header>
+                        <button name="action_generate_report" type="object" string="Generate Report" class="oe_highlight" states="draft"/>
+                        <field name="state" widget="statusbar"/>
+                    </header>
+                    <sheet>
+                        <h2><field name="name"/></h2>
+                        <group>
+                            <group>
+                                <field name="report_type"/>
+                                <field name="date_from"/>
+                                <field name="date_to"/>
+                            </group>
+                        </group>
+
+                        <notebook>
+                            <page string="Financial Summary">
+                                <group>
+                                    <group>
+                                        <field name="total_sales"/>
+                                        <field name="total_payments_received"/>
+                                    </group>
+                                    <group>
+                                        <field name="total_purchases"/>
+                                        <field name="total_payments_made"/>
+                                    </group>
+                                </group>
+                                <group>
+                                    <group>
+                                        <field name="total_taxes"/>
+                                    </group>
+                                    <group>
+                                        <field name="net_income"/>
+                                    </group>
+                                </group>
+                            </page>
+                            <page string="Report Data">
+                                <field name="report_data" nolabel="1"/>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- Financial Report List View -->
+        <record id="financial_report_list_view" model="ir.ui.view">
+            <field name="name">pharma_comptabilite.financial_report.tree</field>
+            <field name="model">pharma_comptabilite.financial_report</field>
+            <field name="arch" type="xml">
+                <tree string="Financial Reports">
+                    <field name="name"/>
+                    <field name="report_type"/>
+                    <field name="date_from"/>
+                    <field name="date_to"/>
+                    <field name="total_sales"/>
+                    <field name="net_income"/>
+                    <field name="state"/>
+                </tree>
+            </field>
+        </record>
+
+        <!-- Financial Report Search View -->
+        <record id="financial_report_search_view" model="ir.ui.view">
+            <field name="name">pharma_comptabilite.financial_report.search</field>
+            <field name="model">pharma_comptabilite.financial_report</field>
+            <field name="arch" type="xml">
+                <search string="Financial Reports">
+                    <field name="name"/>
+                    <field name="report_type"/>
+                    <filter name="draft" string="Draft" domain="[('state', '=', 'draft')]"/>
+                    <filter name="generated" string="Generated" domain="[('state', '=', 'generated')]"/>
+                    <filter name="income_statement" string="Income Statement" domain="[('report_type', '=', 'income_statement')]"/>
+                    <filter name="cash_flow" string="Cash Flow" domain="[('report_type', '=', 'cash_flow')]"/>
+                </search>
+            </field>
+        </record>
+
+        <!-- Financial Report Action -->
+        <record id="action_financial_report" model="ir.actions.act_window">
+            <field name="name">Financial Reports</field>
+            <field name="res_model">pharma_comptabilite.financial_report</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+    </data>
+</odoo>

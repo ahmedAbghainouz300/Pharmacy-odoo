@@ -1,0 +1,22 @@
+{
+    'name': 'Pharmacy Accounting & Finance',
+    'version': '1.0',
+    'summary': 'Financial management, invoicing, payments, and tax management for pharmacy',
+    'author': 'Your Company',
+    'website': 'https://www.yourcompany.com',
+    'license': 'LGPL-3',
+    'category': 'Accounting',
+    'depends': ['base', 'pharma_vente', 'pharma_stock'],
+    'data': [
+        'security/ir.model.access.csv',
+        'data/sequence.xml',
+        'data/tax_config.xml',
+        'views/payment_views.xml',
+        'views/invoice_supplier_views.xml',
+        'views/tax_config_views.xml',
+        'views/financial_report_views.xml',
+        'views/menu.xml',
+    ],
+    'installable': True,
+    'application': True,
+}

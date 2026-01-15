@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_pharma_vente_client,access_pharma_vente_client,model_pharma_vente_client,base.group_user,1,1,1,1
+access_pharma_vente_commande,access_pharma_vente_commande,model_pharma_vente_commande,base.group_user,1,1,1,1
+access_pharma_vente_ligne_commande,access_pharma_vente_ligne_commande,model_pharma_vente_ligne_commande,base.group_user,1,1,1,1
+access_pharma_vente_facture,access_pharma_vente_facture,model_pharma_vente_facture,base.group_user,1,1,1,1

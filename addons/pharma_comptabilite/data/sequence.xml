@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Payment Sequence -->
+        <record id="sequence_payment" model="ir.sequence">
+            <field name="name">Payment Reference</field>
+            <field name="code">pharma_comptabilite.payment</field>
+            <field name="prefix">PAY/%(year)s/%(month)s/</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+        </record>
+
+        <!-- Supplier Invoice Sequence -->
+        <record id="sequence_invoice_supplier" model="ir.sequence">
+            <field name="name">Supplier Invoice Number</field>
+            <field name="code">pharma_comptabilite.invoice_supplier</field>
+            <field name="prefix">INV-S/%(year)s/%(month)s/</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+        </record>
+    </data>
+</odoo>

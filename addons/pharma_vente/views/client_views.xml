@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_pharma_vente_client_tree" model="ir.ui.view">
+        <field name="name">pharma_vente.client.tree</field>
+        <field name="model">pharma_vente.client</field>
+        <field name="arch" type="xml">
+            <tree string="Clients">
+                <field name="name"/>
+                <field name="phone"/>
+                <field name="email"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_pharma_vente_client_form" model="ir.ui.view">
+        <field name="name">pharma_vente.client.form</field>
+        <field name="model">pharma_vente.client</field>
+        <field name="arch" type="xml">
+            <form string="Client">
+                <sheet>
+                    <group>
+                        <field name="name" placeholder="Nom du client"/>
+                        <field name="phone"/>
+                        <field name="email"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_pharma_vente_clients" model="ir.actions.act_window">
+        <field name="name">Clients</field>
+        <field name="res_model">pharma_vente.client</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Créer un nouveau client</p>
+        </field>
+    </record>
+</odoo>

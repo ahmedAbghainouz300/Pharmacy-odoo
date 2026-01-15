@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Main Accounting Menu -->
+        <menuitem id="menu_accounting" name="Accounting" sequence="40"/>
+
+        <!-- Payments Menu -->
+        <menuitem id="menu_payments" name="Payments" parent="menu_accounting" sequence="10" action="action_payment"/>
+
+        <!-- Supplier Invoices Menu -->
+        <menuitem id="menu_supplier_invoices" name="Supplier Invoices" parent="menu_accounting" sequence="20" action="action_invoice_supplier"/>
+
+        <!-- Configuration Menu -->
+        <menuitem id="menu_accounting_config" name="Configuration" parent="menu_accounting" sequence="100"/>
+        <menuitem id="menu_tax_config" name="Tax Configuration" parent="menu_accounting_config" sequence="10" action="action_tax_configuration"/>
+
+        <!-- Reports Menu -->
+        <menuitem id="menu_accounting_reports" name="Reports" parent="menu_accounting" sequence="50"/>
+        <menuitem id="menu_financial_report" name="Financial Reports" parent="menu_accounting_reports" sequence="10" action="action_financial_report"/>
+    </data>
+</odoo>

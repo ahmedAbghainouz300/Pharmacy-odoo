@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Pharmacist -->
+        <record id="job_position_pharmacist" model="pharma_rh.job_position">
+            <field name="name">Pharmacist</field>
+            <field name="code">PHARM-001</field>
+            <field name="department">Pharmacy</field>
+            <field name="description">Licensed pharmacist responsible for medication dispensing and patient counseling</field>
+            <field name="salary_range_min">35000</field>
+            <field name="salary_range_max">55000</field>
+            <field name="required_qualifications">Bachelor's degree in Pharmacy, Licensed Pharmacist</field>
+            <field name="required_experience">Minimum 2 years of pharmacy experience</field>
+            <field name="number_of_positions">3</field>
+        </record>
+
+        <!-- Pharmacy Technician -->
+        <record id="job_position_tech" model="pharma_rh.job_position">
+            <field name="name">Pharmacy Technician</field>
+            <field name="code">TECH-001</field>
+            <field name="department">Pharmacy</field>
+            <field name="description">Support pharmacist in medication preparation and inventory management</field>
+            <field name="salary_range_min">18000</field>
+            <field name="salary_range_max">28000</field>
+            <field name="required_qualifications">High school diploma, Pharmacy Technician certification</field>
+            <field name="required_experience">Minimum 1 year relevant experience</field>
+            <field name="number_of_positions">4</field>
+        </record>
+
+        <!-- Cashier -->
+        <record id="job_position_cashier" model="pharma_rh.job_position">
+            <field name="name">Cashier</field>
+            <field name="code">CASH-001</field>
+            <field name="department">Counter</field>
+            <field name="description">Handle customer transactions and point of sale operations</field>
+            <field name="salary_range_min">15000</field>
+            <field name="salary_range_max">22000</field>
+            <field name="required_qualifications">High school diploma</field>
+            <field name="required_experience">Minimum 6 months cash handling experience</field>
+            <field name="number_of_positions">2</field>
+        </record>
+
+        <!-- Stock Manager -->
+        <record id="job_position_stock_manager" model="pharma_rh.job_position">
+            <field name="name">Stock Manager</field>
+            <field name="code">STOCK-001</field>
+            <field name="department">Stock Management</field>
+            <field name="description">Manage inventory, ordering, and stock tracking</field>
+            <field name="salary_range_min">22000</field>
+            <field name="salary_range_max">32000</field>
+            <field name="required_qualifications">High school diploma, Inventory management knowledge</field>
+            <field name="required_experience">Minimum 2 years stock management experience</field>
+            <field name="number_of_positions">1</field>
+        </record>
+
+        <!-- Logistics Officer -->
+        <record id="job_position_logistics" model="pharma_rh.job_position">
+            <field name="name">Logistics Officer</field>
+            <field name="code">LOG-001</field>
+            <field name="department">Logistics</field>
+            <field name="description">Coordinate deliveries and manage supplier relationships</field>
+            <field name="salary_range_min">18000</field>
+            <field name="salary_range_max">26000</field>
+            <field name="required_qualifications">High school diploma</field>
+            <field name="required_experience">Minimum 1 year logistics experience</field>
+            <field name="number_of_positions">1</field>
+        </record>
+
+        <!-- Admin Staff -->
+        <record id="job_position_admin" model="pharma_rh.job_position">
+            <field name="name">Administrative Staff</field>
+            <field name="code">ADMIN-001</field>
+            <field name="department">Administration</field>
+            <field name="description">Administrative support and office management</field>
+            <field name="salary_range_min">16000</field>
+            <field name="salary_range_max">24000</field>
+            <field name="required_qualifications">High school diploma, Office skills</field>
+            <field name="required_experience">Minimum 1 year administrative experience</field>
+            <field name="number_of_positions">1</field>
+        </record>
+
+        <!-- Accountant -->
+        <record id="job_position_accountant" model="pharma_rh.job_position">
+            <field name="name">Accountant</field>
+            <field name="code">ACC-001</field>
+            <field name="department">Finance</field>
+            <field name="description">Financial management and accounting operations</field>
+            <field name="salary_range_min">25000</field>
+            <field name="salary_range_max">38000</field>
+            <field name="required_qualifications">Bachelor's degree in Accounting/Finance, CPA certified</field>
+            <field name="required_experience">Minimum 2 years accounting experience</field>
+            <field name="number_of_positions">1</field>
+        </record>
+    </data>
+</odoo>

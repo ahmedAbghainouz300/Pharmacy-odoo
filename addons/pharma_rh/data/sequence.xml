@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Employee Sequence -->
+        <record id="sequence_employee" model="ir.sequence">
+            <field name="name">Employee Number</field>
+            <field name="code">pharma_rh.employee</field>
+            <field name="prefix">EMP/%(year)s/</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+        </record>
+
+        <!-- Contract Sequence -->
+        <record id="sequence_contract" model="ir.sequence">
+            <field name="name">Contract Number</field>
+            <field name="code">pharma_rh.contract</field>
+            <field name="prefix">CONT/%(year)s/</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+        </record>
+
+        <!-- Leave Request Sequence -->
+        <record id="sequence_leave_request" model="ir.sequence">
+            <field name="name">Leave Request Reference</field>
+            <field name="code">pharma_rh.leave_request</field>
+            <field name="prefix">LEAVE/%(year)s/%(month)s/</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+        </record>
+
+        <!-- Payroll Sequence -->
+        <record id="sequence_payroll" model="ir.sequence">
+            <field name="name">Payroll Number</field>
+            <field name="code">pharma_rh.payroll</field>
+            <field name="prefix">PAYROLL/%(year)s/%(month)s/</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+        </record>
+    </data>
+</odoo>

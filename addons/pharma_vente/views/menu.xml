@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_pharma_vente_root"
+              name="Ventes"
+              parent="pharma_stock.menu_pharmacy_root"
+              sequence="20"/>
+
+    <menuitem id="menu_pharma_vente_clients" name="Clients" parent="menu_pharma_vente_root"
+              action="action_pharma_vente_clients" sequence="10"/>
+    <menuitem id="menu_pharma_vente_commandes" name="Commandes de vente" parent="menu_pharma_vente_root"
+              action="action_pharma_vente_commandes" sequence="20"/>
+    <menuitem id="menu_pharma_vente_factures" name="Factures" parent="menu_pharma_vente_root"
+              action="action_pharma_vente_factures" sequence="30"/>
+</odoo>

@@ -1,0 +1,582 @@
+╔════════════════════════════════════════════════════════════════════════════╗
+║                                                                            ║
+║                 🚀 PHARMACY-ODOO - GUIDE EXÉCUTION COMPLÈTE               ║
+║                                                                            ║
+║              Toutes les commandes nécessaires pour démarrer le projet     ║
+║                     Étape par étape avec vérifications                    ║
+║                                                                            ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+
+================================================================================
+📋 PLAN D'EXÉCUTION COMPLET
+================================================================================
+
+Phase 1: Préparation (1-2 minutes)
+├─ Vérification des prérequis
+├─ Navigation au répertoire
+└─ Vérification Docker
+
+Phase 2: Démarrage des conteneurs (2-3 minutes)
+├─ Lancer docker-compose
+├─ Attendre l'initialisation
+└─ Vérifier le statut
+
+Phase 3: Configuration de la base de données (5-10 minutes)
+├─ Accéder à Odoo
+├─ Créer la base de données
+└─ Configuration initiale
+
+Phase 4: Installation des modules (15-20 minutes)
+├─ Mettre à jour la liste des apps
+├─ Installer Stock
+├─ Installer RH
+├─ Installer Ventes
+└─ Installer Comptabilité
+
+Phase 5: Vérification finale (2-3 minutes)
+├─ Vérifier les menus
+├─ Tester une fonctionnalité basique
+└─ Prêt à l'utilisation!
+
+TEMPS TOTAL ESTIMÉ: 30-40 MINUTES
+
+
+================================================================================
+⏹️ PHASE 1: PRÉPARATION (1-2 minutes)
+================================================================================
+
+✅ ÉTAPE 1.1: Vérifier les prérequis
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Vérifiez que vous avez:
+   ☐ Docker Desktop installé
+   ☐ Docker Compose installé
+   ☐ Ports 8069, 5432, 5050 disponibles
+   ☐ Au minimum 4GB RAM libres
+   ☐ Connexion internet stable
+
+Comment vérifier Docker:
+
+   # PowerShell / Terminal
+   docker --version
+   docker-compose --version
+
+RÉSULTAT ATTENDU:
+   Docker version 24.x.x (ou plus récent)
+   docker-compose version 2.x.x (ou plus récent)
+
+⚠️ SI ERREUR:
+   • Installez Docker Desktop: https://www.docker.com/products/docker-desktop
+   • Redémarrez votre machine après installation
+   • Relancez les commandes ci-dessus
+
+
+✅ ÉTAPE 1.2: Naviguer au répertoire du projet
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+   cd D:\Pharmacy-odoo
+
+VÉRIFICATION:
+   pwd  (ou cd sous Windows)
+   
+RÉSULTAT ATTENDU:
+   Vous voyez: D:\Pharmacy-odoo
+
+
+✅ ÉTAPE 1.3: Vérifier la structure du projet
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+   ls -la
+
+RÉSULTAT ATTENDU:
+   docker-compose.yml ✓
+   addons/ (contenant pharma_vente, pharma_stock, pharma_comptabilite, pharma_rh) ✓
+   config/odoo.conf ✓
+
+
+================================================================================
+⏹️ PHASE 2: DÉMARRAGE DES CONTENEURS (2-3 minutes)
+================================================================================
+
+✅ ÉTAPE 2.1: Arrêter les conteneurs existants (si nécessaire)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+   docker-compose down
+
+RÉSULTAT ATTENDU:
+   Stopping odoo_pharmacy ... done
+   Stopping pgadmin_pharmacy ... done
+   Stopping db_pharmacy ... done
+   Removing network pharmacy-odoo_default
+
+
+✅ ÉTAPE 2.2: DÉMARRER LES CONTENEURS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+   docker-compose up -d
+
+RÉSULTAT ATTENDU (lignes visibles):
+   Creating network "pharmacy-odoo_default" with the default driver
+   Creating db_pharmacy ... done
+   Creating odoo_pharmacy ... done
+   Creating pgadmin_pharmacy ... done
+
+
+✅ ÉTAPE 2.3: Vérifier que les conteneurs sont en cours d'exécution
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+   docker-compose ps
+
+RÉSULTAT ATTENDU:
+   NAME                STATUS
+   db_pharmacy         Up 2 minutes
+   odoo_pharmacy       Up 2 minutes
+   pgadmin_pharmacy    Up 2 minutes
+
+⚠️ SI ERREUR:
+   • Les conteneurs ne démarrent pas: docker-compose logs
+   • Attendre 30 secondes de plus
+   • Vérifier l'espace disque: docker system df
+
+
+✅ ÉTAPE 2.4: Attendre complètement le démarrage d'Odoo
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+   ⏳ ATTENDRE 30-60 SECONDES
+
+   Vous pouvez vérifier la progression avec:
+   
+   docker-compose logs -f odoo
+
+CHERCHEZ LA LIGNE:
+   INFO odoo.service.server: Server is running on http://0.0.0.0:8069
+
+Une fois cette ligne visible:
+   • Appuyez sur CTRL+C pour quitter les logs
+   • Odoo est maintenant prêt! ✓
+
+
+================================================================================
+⏹️ PHASE 3: CONFIGURATION DE LA BASE DE DONNÉES (5-10 minutes)
+================================================================================
+
+✅ ÉTAPE 3.1: Ouvrir le navigateur à Odoo
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+   Ouvrez votre navigateur web et allez à:
+
+   http://localhost:8069
+
+RÉSULTAT ATTENDU:
+   Vous devez voir l'écran Odoo avec l'option "Create Database"
+
+⚠️ SI VOUS VOYEZ UNE PAGE BLANCHE:
+   • Attendre 30 secondes de plus
+   • Rafraîchir (CTRL+F5)
+   • Vérifier les logs: docker-compose logs odoo
+
+
+✅ ÉTAPE 3.2: Créer la base de données
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+   1. Cliquez sur "Create Database"
+   
+   2. Remplissez le formulaire:
+      • Database Name: pharmacy_db
+      • Email: admin@pharmacy.com
+      • Password: admin123 (ou votre choix)
+      • Phone: +1234567890 (optionnel)
+      • Country: Votre pays
+      • Checkbox "Load Demonstration Data": DÉCOCHÉ
+   
+   3. Cliquez sur "Create Database"
+   
+   4. ⏳ ATTENDEZ 1-2 MINUTES
+      (Vous verrez une barre de progression)
+   
+   5. Vous serez redirigé vers le tableau de bord Odoo
+
+RÉSULTAT ATTENDU:
+   Vous voyez le tableau de bord Odoo vide avec un menu à gauche
+
+
+================================================================================
+⏹️ PHASE 4: INSTALLATION DES MODULES (15-20 minutes)
+================================================================================
+
+⚠️ IMPORTANT: L'ORDRE D'INSTALLATION EST CRITIQUE!
+   Vous DEVEZ installer dans cet ordre exact:
+   1. Pharmacy Stock
+   2. Pharmacy Human Resources
+   3. Pharmacy Sales
+   4. Pharmacy Accounting
+
+
+✅ ÉTAPE 4.1: Mettre à jour la liste des applications
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+   Menu > Apps > Update Apps List
+
+   ou directement:
+
+   Menu > Apps (si vous voyez "Update Apps List" en bas)
+
+RÉSULTAT ATTENDU:
+   Vous verrez un message "Apps list updated successfully"
+   ⏳ Cela peut prendre 1-2 minutes
+
+
+✅ ÉTAPE 4.2: INSTALLER MODULE 1 - PHARMACY STOCK
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+   1. Barre de recherche en haut > "Pharmacy Stock"
+   
+   2. Cliquez sur le module "Pharmacy Stock & Purchases"
+   
+   3. Cliquez sur le bouton bleu "Install"
+   
+   4. ⏳ ATTENDEZ 30-45 SECONDES
+      (Une barre de progression apparaît)
+   
+   5. Bouton devient vert "Installed" ✓
+
+RÉSULTAT ATTENDU:
+   • Bouton "Install" → "Installed" (vert)
+   • Pas de message d'erreur
+
+
+✅ ÉTAPE 4.3: INSTALLER MODULE 2 - PHARMACY HUMAN RESOURCES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+   1. Barre de recherche > "Pharmacy Human Resources"
+   
+   2. Cliquez sur le module "Pharmacy Human Resources"
+   
+   3. Cliquez sur "Install"
+   
+   4. ⏳ ATTENDEZ 30-45 SECONDES
+   
+   5. Bouton devient vert "Installed" ✓
+
+RÉSULTAT ATTENDU:
+   Status: "Installed"
+
+
+✅ ÉTAPE 4.4: INSTALLER MODULE 3 - PHARMACY SALES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+   1. Barre de recherche > "Pharmacy Sales"
+   
+   2. Cliquez sur le module "Pharmacy Sales"
+   
+   3. Cliquez sur "Install"
+   
+   4. ⏳ ATTENDEZ 30-45 SECONDES
+      (Peut être un peu plus long car dépend de Pharmacy Stock)
+   
+   5. Status: "Installed" ✓
+
+RÉSULTAT ATTENDU:
+   Module installé avec succès
+
+
+✅ ÉTAPE 4.5: INSTALLER MODULE 4 - PHARMACY ACCOUNTING
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+   1. Barre de recherche > "Pharmacy Accounting"
+   
+   2. Cliquez sur le module "Pharmacy Accounting & Finance"
+   
+   3. Cliquez sur "Install"
+   
+   4. ⏳ ATTENDEZ 30-45 SECONDES
+      (C'est le plus long car dépend des 2 précédents)
+   
+   5. Status: "Installed" ✓
+
+RÉSULTAT ATTENDU:
+   ✓ Module installé
+   ✓ Tous les 4 modules sont maintenant verts "Installed"
+
+
+================================================================================
+⏹️ PHASE 5: VÉRIFICATION FINALE (2-3 minutes)
+================================================================================
+
+✅ ÉTAPE 5.1: Vérifier la présence des menus
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+   Cliquez sur le menu hamburger (☰) en haut à gauche
+
+   Vous devez voir:
+
+   ✓ Inventory (Stock & Achats)
+   ✓ Sales (Ventes)
+   ✓ Accounting (Comptabilité)
+   ✓ Human Resources (Ressources Humaines)
+
+SI VOUS VOYEZ CES 4 MENUS: ✅ INSTALLATION RÉUSSIE!
+
+
+✅ ÉTAPE 5.2: Tester une fonctionnalité basique (Optionnel)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+   Test 1 - Créer un produit:
+   
+   Menu > Inventory > Products > Create
+   • Name: "Paracétamol 500mg"
+   • Selling Price: 5.99
+   • Cost: 2.50
+   • Cliquez "Save"
+   
+   RÉSULTAT: ✅ Produit créé
+
+   Test 2 - Créer un client:
+   
+   Menu > Sales > Customers > Create
+   • Name: "Client Test"
+   • Email: "client@test.com"
+   • Cliquez "Save"
+   
+   RÉSULTAT: ✅ Client créé
+
+   Test 3 - Créer un employé:
+   
+   Menu > HR > Employees > Create
+   • Full Name: "Jean Dupont"
+   • Email: "jean@pharmacy.com"
+   • Job Position: "Pharmacist"
+   • Department: "Pharmacy"
+   • Cliquez "Save"
+   
+   RÉSULTAT: ✅ Employé créé
+
+
+✅ ÉTAPE 5.3: Bravo! 🎉
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+   Vous avez maintenant un système PharmaPlus complet et fonctionnel!
+
+   Les 4 modules sont installés et prêts à l'utilisation:
+
+   ✅ Ventes (Sales)
+   ✅ Stock & Achats (Inventory)
+   ✅ Comptabilité (Accounting)
+   ✅ Ressources Humaines (HR)
+
+
+================================================================================
+❌ DÉPANNAGE - SOLUTIONS AUX PROBLÈMES COURANTS
+================================================================================
+
+PROBLÈME 1: "Connection refused" ou erreur de connexion
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+   ❌ Erreur: "Cannot GET http://localhost:8069"
+   
+   ✅ Solution:
+      • Attendre 30-60 secondes de plus
+      • Vérifier avec: docker-compose ps
+      • Voir les logs: docker-compose logs odoo
+      • Redémarrer: docker-compose restart odoo
+      • Rafraîchir le navigateur (CTRL+F5)
+
+
+PROBLÈME 2: Port 8069 déjà utilisé
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+   ❌ Erreur: "bind: address already in use"
+   
+   ✅ Solution:
+      docker-compose down
+      docker ps  # Voir les conteneurs actifs
+      docker stop [container_id]
+      docker-compose up -d
+
+
+PROBLÈME 3: Module ne s'installe pas
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+   ❌ Erreur: "Module not found" ou installation bloquée
+   
+   ✅ Solution:
+      • Vérifier l'ordre: stock → rh → vente → comptabilite
+      • Attendre la fin complète de l'installation précédente
+      • Vérifier: Menu > Apps > Update Apps List
+      • Attendre 1-2 minutes
+      • Relancer l'installation
+
+
+PROBLÈME 4: Page blanche après installation
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+   ❌ Erreur: Écran blanc après "Save"
+   
+   ✅ Solution:
+      • Vider le cache: CTRL+SHIFT+Delete
+      • Rafraîchir: CTRL+F5
+      • Redémarrer Odoo: docker-compose restart odoo
+      • Attendre 30 secondes
+      • Ouvrir à nouveau: http://localhost:8069
+
+
+PROBLÈME 5: Besoin de réinitialiser complètement
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+   ✅ Solution:
+      docker-compose down -v
+      docker volume prune
+      docker-compose up -d
+      Recommencer à partir de la Phase 3
+
+
+================================================================================
+🔧 COMMANDES DE GESTION DOCKER
+================================================================================
+
+# Démarrer
+docker-compose up -d
+
+# Arrêter (sans supprimer données)
+docker-compose down
+
+# Redémarrer
+docker-compose restart
+
+# Arrêter Odoo seulement
+docker-compose stop odoo
+
+# Démarrer Odoo seulement
+docker-compose start odoo
+
+# Voir les logs Odoo
+docker-compose logs -f odoo
+
+# Voir les logs PostgreSQL
+docker-compose logs -f db_pharmacy
+
+# Voir l'état des conteneurs
+docker-compose ps
+
+# Nettoyer complètement (avec données)
+docker-compose down -v
+
+# Accéder au shell Odoo
+docker-compose exec odoo bash
+
+# Vérifier PostgreSQL
+docker-compose exec db_pharmacy psql -U odoo -d postgres
+
+
+================================================================================
+📊 ACCÈS AUX SERVICES
+================================================================================
+
+Odoo Dashboard:
+   URL: http://localhost:8069
+   Username: admin
+   Password: admin (ou votre config)
+
+pgAdmin (Web PostgreSQL):
+   URL: http://localhost:5050
+   Email: admin@admin.com
+   Password: admin
+
+PostgreSQL Direct:
+   Host: localhost:5432
+   User: odoo
+   Password: odoo
+   Database: postgres
+
+
+================================================================================
+📚 DOCUMENTATION DES MODULES
+================================================================================
+
+Module 1: Pharma_Stock (Inventaire & Achats)
+   Chemins:
+   • Menu > Inventory > Products
+   • Menu > Inventory > Vendors
+   • Menu > Inventory > Purchase Orders
+   • Menu > Inventory > Received Shipments
+
+Module 2: Pharma_RH (Ressources Humaines)
+   Chemins:
+   • Menu > HR > Employees
+   • Menu > HR > Contracts
+   • Menu > HR > Leave Requests
+   • Menu > HR > Payroll
+   • Menu > HR > Work Schedules
+
+Module 3: Pharma_Vente (Ventes)
+   Chemins:
+   • Menu > Sales > Customers
+   • Menu > Sales > Quotations
+   • Menu > Sales > Sales Orders
+   • Menu > Sales > Invoices
+
+Module 4: Pharma_Comptabilite (Comptabilité & Finance)
+   Chemins:
+   • Menu > Accounting > Payments
+   • Menu > Accounting > Supplier Invoices
+   • Menu > Accounting > Tax Configuration
+   • Menu > Accounting > Financial Reports
+
+
+================================================================================
+✅ CHECKLIST D'EXÉCUTION COMPLÈTE
+================================================================================
+
+PHASE 1: Préparation
+☐ Docker vérifié
+☐ Docker Compose vérifié
+☐ Navigué dans D:\Pharmacy-odoo
+☐ Structure du projet vérifiée
+
+PHASE 2: Démarrage
+☐ Conteneurs arrêtés (si existants)
+☐ docker-compose up -d exécuté
+☐ docker-compose ps montre 3 "Up"
+☐ Odoo complètement chargé (30-60 sec)
+
+PHASE 3: Base de données
+☐ http://localhost:8069 ouvre
+☐ Base de données créée
+☐ Tableau de bord d'Odoo visible
+
+PHASE 4: Installation des modules
+☐ Apps List mise à jour
+☐ Pharmacy Stock installé ✓
+☐ Pharmacy Human Resources installé ✓
+☐ Pharmacy Sales installé ✓
+☐ Pharmacy Accounting installé ✓
+
+PHASE 5: Vérification
+☐ 4 menus visibles (Inventory, Sales, Accounting, HR)
+☐ Produit créé avec succès
+☐ Client créé avec succès
+☐ Employé créé avec succès
+
+✅ PROJET PRÊT À UTILISER!
+
+
+================================================================================
+🎯 RÉSUMÉ DES 3 COMMANDES ESSENTIELLES
+================================================================================
+
+1. Démarrer:
+   docker-compose up -d
+
+2. Vérifier:
+   docker-compose ps
+
+3. Arrêter:
+   docker-compose down
+
+
+================================================================================
+Généré: 15 January 2026
+Version: 2.0 - Exécution Complète
+Status: ✅ PRÊT À EXÉCUTER
+================================================================================

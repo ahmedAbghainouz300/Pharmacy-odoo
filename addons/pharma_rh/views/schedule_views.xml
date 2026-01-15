@@ -1,0 +1,221 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Schedule Form View -->
+        <record id="schedule_form_view" model="ir.ui.view">
+            <field name="name">pharma_rh.schedule.form</field>
+            <field name="model">pharma_rh.schedule</field>
+            <field name="arch" type="xml">
+                <form string="Work Schedule">
+                    <sheet>
+                        <div class="oe_title">
+                            <h1><field name="name" placeholder="Schedule Name"/></h1>
+                        </div>
+                        
+                        <group>
+                            <group>
+                                <field name="schedule_type"/>
+                                <field name="is_active"/>
+                            </group>
+                        </group>
+
+                        <group string="Working Times">
+                            <group>
+                                <field name="start_time"/>
+                                <field name="end_time"/>
+                                <field name="break_duration"/>
+                                <field name="working_hours_per_day"/>
+                            </group>
+                        </group>
+
+                        <group string="Working Days">
+                            <group>
+                                <field name="monday"/>
+                                <field name="tuesday"/>
+                                <field name="wednesday"/>
+                                <field name="thursday"/>
+                            </group>
+                            <group>
+                                <field name="friday"/>
+                                <field name="saturday"/>
+                                <field name="sunday"/>
+                                <field name="working_days_per_week"/>
+                            </group>
+                        </group>
+
+                        <group string="Description">
+                            <field name="description" nolabel="1" placeholder="Schedule description..."/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- Schedule List View -->
+        <record id="schedule_list_view" model="ir.ui.view">
+            <field name="name">pharma_rh.schedule.tree</field>
+            <field name="model">pharma_rh.schedule</field>
+            <field name="arch" type="xml">
+                <tree string="Schedules">
+                    <field name="name"/>
+                    <field name="schedule_type"/>
+                    <field name="start_time"/>
+                    <field name="end_time"/>
+                    <field name="working_hours_per_day"/>
+                    <field name="working_days_per_week"/>
+                    <field name="is_active"/>
+                </tree>
+            </field>
+        </record>
+
+        <!-- Schedule Search View -->
+        <record id="schedule_search_view" model="ir.ui.view">
+            <field name="name">pharma_rh.schedule.search</field>
+            <field name="model">pharma_rh.schedule</field>
+            <field name="arch" type="xml">
+                <search string="Schedules">
+                    <field name="name"/>
+                    <filter name="active" string="Active" domain="[('is_active', '=', True)]"/>
+                    <filter name="fixed" string="Fixed" domain="[('schedule_type', '=', 'fixed')]"/>
+                    <filter name="rotating" string="Rotating" domain="[('schedule_type', '=', 'rotating')]"/>
+                </search>
+            </field>
+        </record>
+
+        <!-- Schedule Action -->
+        <record id="action_schedule" model="ir.actions.act_window">
+            <field name="name">Work Schedules</field>
+            <field name="res_model">pharma_rh.schedule</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+        <!-- Shift Assignment Form View -->
+        <record id="shift_assignment_form_view" model="ir.ui.view">
+            <field name="name">pharma_rh.shift_assignment.form</field>
+            <field name="model">pharma_rh.shift_assignment</field>
+            <field name="arch" type="xml">
+                <form string="Shift Assignment">
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="employee_id"/>
+                                <field name="schedule_id"/>
+                            </group>
+                            <group>
+                                <field name="assignment_date"/>
+                                <field name="is_active"/>
+                            </group>
+                        </group>
+
+                        <group string="Assignment Period">
+                            <group>
+                                <field name="start_date"/>
+                                <field name="end_date"/>
+                            </group>
+                        </group>
+
+                        <group string="Notes">
+                            <field name="notes" nolabel="1"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- Shift Assignment List View -->
+        <record id="shift_assignment_list_view" model="ir.ui.view">
+            <field name="name">pharma_rh.shift_assignment.tree</field>
+            <field name="model">pharma_rh.shift_assignment</field>
+            <field name="arch" type="xml">
+                <tree string="Shift Assignments">
+                    <field name="employee_id"/>
+                    <field name="schedule_id"/>
+                    <field name="start_date"/>
+                    <field name="end_date"/>
+                    <field name="is_active"/>
+                </tree>
+            </field>
+        </record>
+
+        <!-- Shift Assignment Action -->
+        <record id="action_shift_assignment" model="ir.actions.act_window">
+            <field name="name">Shift Assignments</field>
+            <field name="res_model">pharma_rh.shift_assignment</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+        <!-- Attendance Form View -->
+        <record id="attendance_form_view" model="ir.ui.view">
+            <field name="name">pharma_rh.attendance.form</field>
+            <field name="model">pharma_rh.attendance</field>
+            <field name="arch" type="xml">
+                <form string="Attendance">
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="employee_id"/>
+                                <field name="attendance_date"/>
+                            </group>
+                            <group>
+                                <field name="status"/>
+                            </group>
+                        </group>
+
+                        <group string="Time Records">
+                            <group>
+                                <field name="check_in_time"/>
+                                <field name="check_out_time"/>
+                                <field name="working_hours"/>
+                            </group>
+                        </group>
+
+                        <group string="Notes">
+                            <field name="notes" nolabel="1"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- Attendance List View -->
+        <record id="attendance_list_view" model="ir.ui.view">
+            <field name="name">pharma_rh.attendance.tree</field>
+            <field name="model">pharma_rh.attendance</field>
+            <field name="arch" type="xml">
+                <tree string="Attendance">
+                    <field name="employee_id"/>
+                    <field name="attendance_date"/>
+                    <field name="check_in_time"/>
+                    <field name="check_out_time"/>
+                    <field name="working_hours"/>
+                    <field name="status"/>
+                </tree>
+            </field>
+        </record>
+
+        <!-- Attendance Search View -->
+        <record id="attendance_search_view" model="ir.ui.view">
+            <field name="name">pharma_rh.attendance.search</field>
+            <field name="model">pharma_rh.attendance</field>
+            <field name="arch" type="xml">
+                <search string="Attendance">
+                    <field name="employee_id"/>
+                    <field name="attendance_date"/>
+                    <filter name="present" string="Present" domain="[('status', '=', 'present')]"/>
+                    <filter name="absent" string="Absent" domain="[('status', '=', 'absent')]"/>
+                    <filter name="late" string="Late" domain="[('status', '=', 'late')]"/>
+                </search>
+            </field>
+        </record>
+
+        <!-- Attendance Action -->
+        <record id="action_attendance" model="ir.actions.act_window">
+            <field name="name">Attendance</field>
+            <field name="res_model">pharma_rh.attendance</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+    </data>
+</odoo>

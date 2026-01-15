@@ -1,0 +1,20 @@
+{
+    'name': 'Pharmacy Sales',
+    'version': '1.0',
+    'summary': 'Sales management for pharmacy (orders, clients, invoices)',
+    'author': 'Your Company',
+    'website': 'https://www.yourcompany.com',
+    'license': 'LGPL-3',
+    'category': 'Sales',
+    'depends': ['base', 'pharma_stock'],
+    'data': [
+        'security/ir.model.access.csv',
+        'data/sequence.xml',
+        'views/client_views.xml',
+        'views/commande_vente_views.xml',
+        'views/facture_views.xml',
+        'views/menu.xml',
+    ],
+    'installable': True,
+    'application': True,
+}

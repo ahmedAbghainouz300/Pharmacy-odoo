@@ -7,22 +7,45 @@ services:
       POSTGRES_USER: odoo
       POSTGRES_PASSWORD: odoo
     volumes:
-      - ./db-data:/var/lib/postgresql/data
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U odoo -d postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
   odoo:
     container_name: odoo_pharmacy
     image: odoo:17
     depends_on:
-      - db_pharmacy
+      db_pharmacy:
+        condition: service_healthy
     ports:
       - "8069:8069"
     environment:
       HOST: db_pharmacy
+      PORT: 5432
       USER: odoo
       PASSWORD: odoo
     volumes:
-      - ./odoo-data:/var/lib/odoo
+      - odoo-data:/var/lib/odoo
       - ./addons:/mnt/extra-addons
-      - ./config:/etc/odoo
+
+  pgadmin:
+    container_name: pgadmin_pharmacy
+    image: dpage/pgadmin4
+    restart: always
+    depends_on:
+      - db_pharmacy
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@admin.com
+      PGADMIN_DEFAULT_PASSWORD: admin
+    ports:
+      - "5050:80"
+    volumes:
+      - pgadmin-data:/var/lib/pgadmin
+
 volumes:
   db-data:
   odoo-data:
+  pgadmin-data:

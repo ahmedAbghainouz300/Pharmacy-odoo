@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Payroll Form View -->
+        <record id="payroll_form_view" model="ir.ui.view">
+            <field name="name">pharma_rh.payroll.form</field>
+            <field name="model">pharma_rh.payroll</field>
+            <field name="arch" type="xml">
+                <form string="Payroll / Pay Slip">
+                    <header>
+                        <button name="action_submit" type="object" string="Submit" class="oe_highlight" states="draft"/>
+                        <button name="action_approve" type="object" string="Approve" states="submitted"/>
+                        <button name="action_pay" type="object" string="Mark as Paid" states="approved"/>
+                        <button name="action_cancel" type="object" string="Cancel" states="draft,submitted,approved"/>
+                        <field name="state" widget="statusbar"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_title">
+                            <h1><field name="payroll_number"/></h1>
+                        </div>
+                        
+                        <group>
+                            <group>
+                                <field name="employee_id"/>
+                                <field name="contract_id"/>
+                            </group>
+                            <group>
+                                <field name="payroll_date"/>
+                                <field name="period_start"/>
+                                <field name="period_end"/>
+                            </group>
+                        </group>
+
+                        <notebook>
+                            <page string="Salary Components">
+                                <group>
+                                    <group string="Base Salary">
+                                        <field name="base_salary"/>
+                                        <field name="gross_salary"/>
+                                    </group>
+                                </group>
+
+                                <group string="Additions">
+                                    <group>
+                                        <field name="bonus"/>
+                                        <field name="overtime_allowance"/>
+                                        <field name="transportation_allowance"/>
+                                        <field name="other_additions"/>
+                                    </group>
+                                    <group>
+                                        <field name="total_additions"/>
+                                    </group>
+                                </group>
+
+                                <group string="Deductions">
+                                    <group>
+                                        <field name="tax_deduction"/>
+                                        <field name="social_security_deduction"/>
+                                        <field name="health_insurance_deduction"/>
+                                        <field name="other_deductions"/>
+                                    </group>
+                                    <group>
+                                        <field name="total_deductions"/>
+                                    </group>
+                                </group>
+
+                                <group>
+                                    <group class="oe_subtotal_footer">
+                                        <div class="oe_subtotal_footer_separator">
+                                            <strong>Net Salary:</strong>
+                                        </div>
+                                        <field name="net_salary" class="oe_subtotal_footer_separator oe_bold"/>
+                                    </group>
+                                </group>
+                            </page>
+
+                            <page string="Payment Information">
+                                <group>
+                                    <group>
+                                        <field name="payment_method"/>
+                                        <field name="payment_date"/>
+                                    </group>
+                                </group>
+                            </page>
+
+                            <page string="Notes">
+                                <field name="notes" nolabel="1"/>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- Payroll List View -->
+        <record id="payroll_list_view" model="ir.ui.view">
+            <field name="name">pharma_rh.payroll.tree</field>
+            <field name="model">pharma_rh.payroll</field>
+            <field name="arch" type="xml">
+                <tree string="Payroll">
+                    <field name="payroll_number"/>
+                    <field name="employee_id"/>
+                    <field name="payroll_date"/>
+                    <field name="period_start"/>
+                    <field name="period_end"/>
+                    <field name="gross_salary"/>
+                    <field name="total_deductions"/>
+                    <field name="net_salary"/>
+                    <field name="state"/>
+                </tree>
+            </field>
+        </record>
+
+        <!-- Payroll Search View -->
+        <record id="payroll_search_view" model="ir.ui.view">
+            <field name="name">pharma_rh.payroll.search</field>
+            <field name="model">pharma_rh.payroll</field>
+            <field name="arch" type="xml">
+                <search string="Payroll">
+                    <field name="payroll_number"/>
+                    <field name="employee_id"/>
+                    <field name="payroll_date"/>
+                    <filter name="draft" string="Draft" domain="[('state', '=', 'draft')]"/>
+                    <filter name="submitted" string="Submitted" domain="[('state', '=', 'submitted')]"/>
+                    <filter name="approved" string="Approved" domain="[('state', '=', 'approved')]"/>
+                    <filter name="paid" string="Paid" domain="[('state', '=', 'paid')]"/>
+                </search>
+            </field>
+        </record>
+
+        <!-- Payroll Action -->
+        <record id="action_payroll" model="ir.actions.act_window">
+            <field name="name">Payroll</field>
+            <field name="res_model">pharma_rh.payroll</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+    </data>
+</odoo>

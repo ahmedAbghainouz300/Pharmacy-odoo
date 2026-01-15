@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Supplier Invoice Form View -->
+        <record id="invoice_supplier_form_view" model="ir.ui.view">
+            <field name="name">pharma_comptabilite.invoice_supplier.form</field>
+            <field name="model">pharma_comptabilite.invoice_supplier</field>
+            <field name="arch" type="xml">
+                <form string="Supplier Invoice">
+                    <header>
+                        <button name="action_valider" type="object" string="Validate" class="oe_highlight" states="brouillon"/>
+                        <button name="action_payer" type="object" string="Mark as Paid" states="validee"/>
+                        <button name="action_annuler" type="object" string="Cancel" states="brouillon,validee"/>
+                        <field name="state" widget="statusbar"/>
+                    </header>
+                    <sheet>
+                        <h2><field name="numero_facture"/></h2>
+                        <group>
+                            <group>
+                                <field name="date_facture"/>
+                                <field name="date_echeance"/>
+                                <field name="fournisseur_id"/>
+                            </group>
+                            <group>
+                                <field name="tax_id"/>
+                                <field name="commande_achat_id"/>
+                            </group>
+                        </group>
+
+                        <notebook>
+                            <page string="Invoice Lines">
+                                <field name="ligne_ids">
+                                    <tree editable="bottom" string="Lines">
+                                        <field name="produit_id"/>
+                                        <field name="description"/>
+                                        <field name="quantite"/>
+                                        <field name="prix_unitaire"/>
+                                        <field name="subtotal"/>
+                                    </tree>
+                                </field>
+                            </page>
+                            <page string="Payments">
+                                <field name="payment_ids">
+                                    <tree string="Payments">
+                                        <field name="reference"/>
+                                        <field name="date"/>
+                                        <field name="amount"/>
+                                        <field name="payment_method"/>
+                                        <field name="state"/>
+                                    </tree>
+                                </field>
+                            </page>
+                            <page string="Notes">
+                                <field name="notes" nolabel="1"/>
+                            </page>
+                        </notebook>
+
+                        <group>
+                            <group class="oe_subtotal_footer">
+                                <div class="oe_subtotal_footer_separator">
+                                    <strong>Untaxed Amount:</strong>
+                                </div>
+                                <field name="amount_untaxed" class="oe_subtotal_footer_separator"/>
+                            </group>
+                            <group>
+                                <div class="oe_subtotal_footer_separator">
+                                    <strong>Tax:</strong>
+                                </div>
+                                <field name="amount_tax" class="oe_subtotal_footer_separator"/>
+                            </group>
+                            <group>
+                                <div class="oe_subtotal_footer_separator">
+                                    <strong>Total:</strong>
+                                </div>
+                                <field name="amount_total" class="oe_subtotal_footer_separator oe_bold"/>
+                            </group>
+                            <group>
+                                <div class="oe_subtotal_footer_separator">
+                                    <strong>Amount Paid:</strong>
+                                </div>
+                                <field name="amount_paid" class="oe_subtotal_footer_separator"/>
+                            </group>
+                            <group>
+                                <div class="oe_subtotal_footer_separator">
+                                    <strong>Amount Due:</strong>
+                                </div>
+                                <field name="amount_residual" class="oe_subtotal_footer_separator oe_bold" attrs="{'class': [('amount_residual', '>', 0), 'text-danger', 'text-success']}"/>
+                            </group>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- Supplier Invoice List View -->
+        <record id="invoice_supplier_list_view" model="ir.ui.view">
+            <field name="name">pharma_comptabilite.invoice_supplier.tree</field>
+            <field name="model">pharma_comptabilite.invoice_supplier</field>
+            <field name="arch" type="xml">
+                <tree string="Supplier Invoices">
+                    <field name="numero_facture"/>
+                    <field name="date_facture"/>
+                    <field name="fournisseur_id"/>
+                    <field name="amount_total"/>
+                    <field name="amount_paid"/>
+                    <field name="amount_residual"/>
+                    <field name="state"/>
+                </tree>
+            </field>
+        </record>
+
+        <!-- Supplier Invoice Search View -->
+        <record id="invoice_supplier_search_view" model="ir.ui.view">
+            <field name="name">pharma_comptabilite.invoice_supplier.search</field>
+            <field name="model">pharma_comptabilite.invoice_supplier</field>
+            <field name="arch" type="xml">
+                <search string="Supplier Invoices">
+                    <field name="numero_facture"/>
+                    <field name="fournisseur_id"/>
+                    <field name="date_facture"/>
+                    <filter name="draft" string="Draft" domain="[('state', '=', 'brouillon')]"/>
+                    <filter name="validated" string="Validated" domain="[('state', '=', 'validee')]"/>
+                    <filter name="unpaid" string="Unpaid" domain="[('state', '!=', 'payee')]"/>
+                    <filter name="paid" string="Paid" domain="[('state', '=', 'payee')]"/>
+                </search>
+            </field>
+        </record>
+
+        <!-- Supplier Invoice Action -->
+        <record id="action_invoice_supplier" model="ir.actions.act_window">
+            <field name="name">Supplier Invoices</field>
+            <field name="res_model">pharma_comptabilite.invoice_supplier</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+    </data>
+</odoo>

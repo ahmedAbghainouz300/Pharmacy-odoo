@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="seq_commande_vente" model="ir.sequence">
+        <field name="name">Séquence Commandes de Vente - Pharmacie</field>
+        <field name="code">pharma_vente.commande</field>
+        <field name="prefix">VEN/</field>
+        <field name="padding">5</field>
+        <field name="number_next">1</field>
+        <field name="number_increment">1</field>
+    </record>
+
+    <record id="seq_facture_vente" model="ir.sequence">
+        <field name="name">Séquence Factures de Vente - Pharmacie</field>
+        <field name="code">pharma_vente.facture</field>
+        <field name="prefix">FAC/</field>
+        <field name="padding">5</field>
+        <field name="number_next">1</field>
+        <field name="number_increment">1</field>
+    </record>
+</odoo>

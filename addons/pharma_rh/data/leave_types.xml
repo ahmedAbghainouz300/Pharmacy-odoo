@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Annual Leave -->
+        <record id="leave_type_annual" model="pharma_rh.leave_type">
+            <field name="name">Annual Leave</field>
+            <field name="code">ANNUAL</field>
+            <field name="description">Annual paid leave entitlement</field>
+            <field name="is_paid">True</field>
+            <field name="requires_approval">True</field>
+            <field name="color">10</field>
+        </record>
+
+        <!-- Sick Leave -->
+        <record id="leave_type_sick" model="pharma_rh.leave_type">
+            <field name="name">Sick Leave</field>
+            <field name="code">SICK</field>
+            <field name="description">Medical/sick leave with medical certificate</field>
+            <field name="is_paid">True</field>
+            <field name="requires_approval">True</field>
+            <field name="color">3</field>
+        </record>
+
+        <!-- Emergency Leave -->
+        <record id="leave_type_emergency" model="pharma_rh.leave_type">
+            <field name="name">Emergency Leave</field>
+            <field name="code">EMERGENCY</field>
+            <field name="description">Emergency or family emergency leave</field>
+            <field name="is_paid">True</field>
+            <field name="requires_approval">True</field>
+            <field name="color">1</field>
+        </record>
+
+        <!-- Unpaid Leave -->
+        <record id="leave_type_unpaid" model="pharma_rh.leave_type">
+            <field name="name">Unpaid Leave</field>
+            <field name="code">UNPAID</field>
+            <field name="description">Unpaid leave without salary</field>
+            <field name="is_paid">False</field>
+            <field name="requires_approval">True</field>
+            <field name="color">7</field>
+        </record>
+
+        <!-- Maternity Leave -->
+        <record id="leave_type_maternity" model="pharma_rh.leave_type">
+            <field name="name">Maternity Leave</field>
+            <field name="code">MATERNITY</field>
+            <field name="description">Maternity leave</field>
+            <field name="is_paid">True</field>
+            <field name="requires_approval">False</field>
+            <field name="color">2</field>
+        </record>
+
+        <!-- Paternity Leave -->
+        <record id="leave_type_paternity" model="pharma_rh.leave_type">
+            <field name="name">Paternity Leave</field>
+            <field name="code">PATERNITY</field>
+            <field name="description">Paternity leave</field>
+            <field name="is_paid">True</field>
+            <field name="requires_approval">False</field>
+            <field name="color">9</field>
+        </record>
+    </data>
+</odoo>
